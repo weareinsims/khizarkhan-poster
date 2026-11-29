@@ -6,3 +6,4 @@ __pycache__/
 *.m4a
 com.thekhizkhan.igpost.plist
 selected_ids.json
+wake_schedule.sh

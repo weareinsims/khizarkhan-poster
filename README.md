@@ -34,4 +34,4 @@ Edit any caption in `queue.json` before posting. The saved token is a system-use
 ## Status (2026-11-29)
 - First Reel posted 3:46 PM: https://www.instagram.com/reel/DgVuCIITh8W/ — 21 left in queue, Mac schedule ON (11/4/8, 3-hour gap rule).
 - 9 photo slideshows marked skip: repost by hand in the IG app with music.
-- **Next:** move the schedule to GitHub Actions (private repo + token as a secret) so the Mac can be off. Then unload the Mac schedule so it doesn't double-post.
+- **Paused:** GitHub Actions move. Repo committed locally, remote = github.com/wearesims/khizkhan-poster; push failed "repository not found" (repo missing or push key lacks access to it). Before resuming, sync queue.json, then unload the Mac schedule.

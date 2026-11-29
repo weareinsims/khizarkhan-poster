@@ -81,12 +81,12 @@ CAPTIONS = [  # (tiktok id, caption) in the order they go out
 
 if __name__ == "__main__":
     path = os.path.join(HERE, "queue.json")
-    queue = {q["id"]: q for q in json.load(open(path))}
-    ordered = []
-    for i, cap in CAPTIONS:
-        queue[i]["caption"] = cap
-        ordered.append(queue.pop(i))
-    for q in queue.values():          # the photo slideshows: only their audio downloaded, so they stay out
-        q["skip"] = "slideshow: post by hand"
-    json.dump(ordered + list(queue.values()), open(path, "w"), indent=2, ensure_ascii=False)
-    print(len(ordered), "captioned,", len(queue), "skipped")
+    queue = json.load(open(path))     # keeps the posting order already in queue.json (vertical/horizontal mix)
+    caps = dict(CAPTIONS)
+    for q in queue:
+        if q["id"] in caps:
+            q["caption"] = caps[q["id"]]
+        else:                         # the photo slideshows: only their audio downloaded, so they stay out
+            q["skip"] = "slideshow: post by hand"
+    json.dump(queue, open(path, "w"), indent=2, ensure_ascii=False)
+    print(sum(q["id"] in caps for q in queue), "captioned,", sum("skip" in q for q in queue), "skipped")
