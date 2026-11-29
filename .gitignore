@@ -1,0 +1,8 @@
+.env
+.tools/
+__pycache__/
+*.png
+*.mp3
+*.m4a
+com.thekhizkhan.igpost.plist
+selected_ids.json
