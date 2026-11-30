@@ -4,6 +4,7 @@
   .tools/venv/bin/python ig_post.py next                # dry run: show the next video and caption
   .tools/venv/bin/python ig_post.py next --go           # really post the next one
   .tools/venv/bin/python ig_post.py next 3 --go         # post the next 3 (one at a time)
+  .tools/venv/bin/python ig_post.py next --kind photo --go   # the next photo post (slideshow.py makes those)
   .tools/venv/bin/python ig_post.py file clip.mp4 --caption "..." --go
 
 Nothing is posted without --go. Needs IG_ACCESS_TOKEN and IG_USER_ID in .env (see README.md).
@@ -15,7 +16,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUEUE = os.path.join(HERE, "queue.json")
 API = "v23.0"
-MIN_GAP = 3 * 3600          # never two posts within 3 hours, so each one gets its run
+MIN_GAP = 3 * 3600          # never two posts of the same kind within 3 hours, so each one gets its run
 
 
 def env():
@@ -88,7 +89,8 @@ def post(path, caption):
 def main():
     args = sys.argv[1:]
     go, force = "--go" in args, "--force" in args     # --force: post even if the last one was under 3 hours ago
-    args = [a for a in args if a not in ("--go", "--force")]
+    kind = args.pop(args.index("--kind") + 1) if "--kind" in args else "video"   # videos and photo posts run on their own schedules
+    args = [a for a in args if a not in ("--go", "--force", "--kind")]
     if not args:
         sys.exit(__doc__)
     E.update(env())
@@ -105,12 +107,13 @@ def main():
     if args[0] == "next":
         n = int(args[1]) if len(args) > 1 else 1
         queue = json.load(open(QUEUE))
-        todo = [q for q in queue if not q["posted"] and not q.get("skip")][:n]
+        mine = [q for q in queue if q.get("kind", "video") == kind]
+        todo = [q for q in mine if not q["posted"] and not q.get("skip")][:n]
         if not todo:
-            return print("Nothing left to post.")
-        last = max((q.get("posted_at") or 0 for q in queue), default=0)
+            return print(time.strftime("%Y-%m-%d %H:%M"), f"nothing left to post ({kind})")
+        last = max((q.get("posted_at") or 0 for q in mine), default=0)
         if go and n == 1 and not force and time.time() - last < MIN_GAP:   # a scheduled slot right after a manual post
-            return print(time.strftime("%Y-%m-%d %H:%M"), "skipped: last post was under 3 hours ago")
+            return print(time.strftime("%Y-%m-%d %H:%M"), f"skipped: last {kind} post was under 3 hours ago")
         for q in todo:
             print(f"{q['file']}  ({q.get('views') or '?'} views on TikTok)\n---\n{q['caption']}\n---")
             if not go:

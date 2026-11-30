@@ -7,3 +7,4 @@ __pycache__/
 com.thekhizkhan.igpost.plist
 selected_ids.json
 wake_schedule.sh
+photos/

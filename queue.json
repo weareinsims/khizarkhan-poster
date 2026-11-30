@@ -245,7 +245,8 @@
     "caption": "#real #selflove #selfcare",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7678183352138026260",
@@ -256,7 +257,8 @@
     "caption": "#life",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7678172688409578773",
@@ -267,7 +269,8 @@
     "caption": "#life #lifelessons #relatable",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7678156485100080405",
@@ -278,7 +281,8 @@
     "caption": "#mindset #selflove #selfcare",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7679295421897854228",
@@ -289,7 +293,8 @@
     "caption": "#life #lifelessons #mindset #fypppp #viralllllll",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7681115798986984725",
@@ -300,7 +305,8 @@
     "caption": "#lore #life #real",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7707490585296325895",
@@ -311,7 +317,8 @@
     "caption": "#relationship #singlelife #dating",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7708200220852505864",
@@ -322,7 +329,8 @@
     "caption": "#life #relatable",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   },
   {
     "id": "7710464750416596242",
@@ -333,6 +341,7 @@
     "caption": "#relatable #lifelessons",
     "posted": null,
     "transcript": "",
-    "skip": "slideshow: post by hand"
+    "skip": "waiting for photos in photos/<id>/",
+    "kind": "photo"
   }
 ]

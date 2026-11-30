@@ -5,7 +5,15 @@ on:
     - cron: "7 16 * * *"
     - cron: "7 21 * * *"
     - cron: "7 1 * * *"
-  workflow_dispatch: {}      # "Run workflow" button to post one by hand
+    # photo posts: 1:30 pm and 6:07 pm Toronto
+    - cron: "30 18 * * *"
+    - cron: "7 23 * * *"
+  workflow_dispatch:         # "Run workflow" button to post one by hand
+    inputs:
+      kind:
+        type: choice
+        options: [video, photo]
+        default: video
 concurrency: post
 permissions:
   contents: write
@@ -21,8 +29,9 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          KIND: ${{ inputs.kind || ((github.event.schedule == '30 18 * * *' || github.event.schedule == '7 23 * * *') && 'photo' || 'video') }}
         # the Run workflow button posts straight away; scheduled runs keep the 3-hour gap
-        run: python ig_post.py next --go ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} | tee -a post_log.txt
+        run: python ig_post.py next --kind $KIND --go ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} | tee -a post_log.txt
       - name: Remember what was posted
         run: |
           git config user.name "poster-bot"
