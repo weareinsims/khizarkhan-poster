@@ -29,13 +29,13 @@ Edit any caption in `queue.json` before posting. The saved token is a system-use
 - Start:  `cp com.thekhizkhan.igpost.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.thekhizkhan.igpost.plist`
 - Stop:   `launchctl unload ~/Library/LaunchAgents/com.thekhizkhan.igpost.plist`
 - Each run posts the next unposted video in `queue.json` and writes the link to `post_log.txt`. The Mac has to be on (a missed slot runs when it wakes).
-- `captions.py` holds the captions in posting order; edit there and re-run it. Photo posts: put a post's photos in `photos/<tiktok id>/` (named in order), run `slideshow.py`, add its caption here, push. Each becomes a Reel of the photos over the post's original TikTok sound, on its own schedule (`ig_post.py next --kind photo`).
+- `captions.py` holds the captions in posting order; edit there and re-run it. Photo posts: photos in `photos/NN.jpg`; `slideshow.py` holds their order, sound and captions, and renders each into a 7-second Reel (slow push-in over one of the TikTok photo posts' sounds) in `edits/photo_NN.mp4`. They post on their own schedule (`ig_post.py next --kind photo`).
 
 ## Status (end of 2026-11-29)
 - Posting runs on **GitHub Actions**: private repo weareinsims/khizarkhan-poster, secrets IG_USER_ID + IG_ACCESS_TOKEN. 11:07 AM / 4:07 PM / 8:07 PM Toronto (cron in UTC; shift an hour in March). The Mac schedule is removed.
 - Actions → Post to Instagram → Run workflow posts the next one straight away.
 - Posted so far: 3 Reels (looks, getting lean, same place as last year). 18 left, about Dec 5.
 - The 13 horizontal clips post as full-screen re-cuts from `edits/` (made by `edit.py`, hooks in `hooks.json`).
-- 9 photo posts (TikTok slideshows) are `kind: photo` and skipped until their photos are in `photos/<id>/` (TikTok's photo files can't be fetched from here, so they come from the phone).
+- 19 photo posts (AirDropped from the phone 2026-11-30; TikTok's photo files can't be fetched from here) go out at 1:30 PM and 6:07 PM, about 10 days. The 9 TikTok photo-post entries are skipped; only their sound is used.
 - Before changing queue.json here: `git pull`, edit, commit, `git push`.
 - Later: new video ideas/scripts (looks/attraction follow-ups, "talk to a stranger daily" series), add newer TikToks when the queue runs low.

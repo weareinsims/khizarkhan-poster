@@ -245,7 +245,7 @@
     "caption": "#real #selflove #selfcare",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -257,7 +257,7 @@
     "caption": "#life",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -269,7 +269,7 @@
     "caption": "#life #lifelessons #relatable",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -281,7 +281,7 @@
     "caption": "#mindset #selflove #selfcare",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -293,7 +293,7 @@
     "caption": "#life #lifelessons #mindset #fypppp #viralllllll",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -305,7 +305,7 @@
     "caption": "#lore #life #real",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -317,7 +317,7 @@
     "caption": "#relationship #singlelife #dating",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -329,7 +329,7 @@
     "caption": "#life #relatable",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
   },
   {
@@ -341,7 +341,159 @@
     "caption": "#relatable #lifelessons",
     "posted": null,
     "transcript": "",
-    "skip": "waiting for photos in photos/<id>/",
+    "skip": "sound only; used under the photo_ posts",
     "kind": "photo"
+  },
+  {
+    "id": "photo_16",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_16.mp4",
+    "caption": "Someone explain how it's already the end of the year 😭\n\nBlink once and it's November. Blink twice and it's 2027.\n\nWhat month did you lose track? 👇\n\n#relatable #timeflies #endofyear #funny #mood",
+    "sound": "7708200220852505864"
+  },
+  {
+    "id": "photo_17",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_17.mp4",
+    "caption": "Our generation got the worst timing on everything 💀\n\nStudy time: COVID. Adult time: wars. Job time: AI. Marriage time: peak divorce rate.\n\nTag someone who's living this 👇\n\n#genz #millennials #relatable #funny #lifeupdate",
+    "sound": "7677739054758251797"
+  },
+  {
+    "id": "photo_02",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_02.mp4",
+    "caption": "Your value doesn't drop because someone can't see it.\n\nNot everyone is meant to understand you. That's their limit, not yours.\n\nSend this to someone who needs the reminder 🤍\n\n#selfworth #selflove #mindset #selfrespect #deepthoughts",
+    "sound": "7678156485100080405"
+  },
+  {
+    "id": "photo_07",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_07.mp4",
+    "caption": "If your mother doesn't rage bait you, is she really your mother? 😂\n\nEvery mum has a black belt in this.\n\nTag your mum or send this to your siblings 👇\n\n#desimom #relatable #funny #momlife #ragebait",
+    "sound": "7681115798986984725"
+  },
+  {
+    "id": "photo_18",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_18.mp4",
+    "caption": "Dating at 27 is a different game 😭\n\nYou might meet someone with 3 kids. Or someone who just got a bed frame.\n\nWhich one are you? 👇\n\n#dating #datinglife #singlelife #relatable #funny",
+    "sound": "7707490585296325895"
+  },
+  {
+    "id": "photo_03",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_03.mp4",
+    "caption": "The fastest way to kill your dream? Ask everyone what they think of it.\n\nMost people can only see what they'd do. Build it quietly.\n\nSave this for when you need it 📌\n\n#dreams #mindset #motivation #selfbelief #movesinsilence",
+    "sound": "7678172688409578773"
+  },
+  {
+    "id": "photo_05",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_05.mp4",
+    "caption": "Giving life advice, then adding \"idk tho\" just in case 😭\n\nLegally I am not responsible for what happens next.\n\nTag the friend you do this to 👇\n\n#relatable #funny #friends #lifeadvice #humor",
+    "sound": "7678183352138026260"
+  },
+  {
+    "id": "photo_11",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_11.mp4",
+    "caption": "Don't go too deep. Overthinking creates problems that never existed.\n\nHalf the stuff stressing you out only lives in your head.\n\nSave this for the next 2 AM spiral 📌\n\n#overthinking #mentalhealth #mindset #peace #deepthoughts",
+    "sound": "7679295421897854228"
+  },
+  {
+    "id": "photo_01",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_01.mp4",
+    "caption": "Thought I was posting too much… then I remembered I'm the CEO of this account 😌\n\nPost what you want, when you want.\n\nWho else needed permission? 👇\n\n#relatable #funny #ceo #confidence #contentcreator",
+    "sound": "7710464750416596242"
+  },
+  {
+    "id": "photo_14",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_14.mp4",
+    "caption": "\"A mind filled with negativity will find darkness even in the brightest places.\"\n\nFix the lens before you blame the view.\n\nSend this to someone with a good heart 🤍\n\n#mindset #positivity #quotes #perspective #mentalhealth",
+    "sound": "7678156485100080405"
+  },
+  {
+    "id": "photo_13",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_13.mp4",
+    "caption": "How do I make this my alarm sound? ⏰\n\nNothing gets me out of bed faster.\n\nWould this wake you up? 👇\n\n#alarm #morningmotivation #relatable #funny #grind",
+    "sound": "7708200220852505864"
+  },
+  {
+    "id": "photo_04",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_04.mp4",
+    "caption": "Stop regretting your past mistakes. They made you, you.\n\nRegret is energy you'll never get back. Learn and move.\n\nSave this 📌\n\n#growth #mindset #noregrets #selfimprovement #lifelessons",
+    "sound": "7678172688409578773"
+  },
+  {
+    "id": "photo_08",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_08.mp4",
+    "caption": "Chase everything you want except love and death.\n\nThey'll both find you when it's time.\n\nAgree? 👇\n\n#love #life #deepthoughts #quotes #lifelessons",
+    "sound": "7679295421897854228"
+  },
+  {
+    "id": "photo_12",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_12.mp4",
+    "caption": "\"The myth is that there isn't enough time. There is plenty of time. There isn't enough focus.\"\n\nYou win by putting your attention on better things.\n\nWhat's stealing your focus? 👇\n\n#focus #discipline #productivity #mindset #selfimprovement",
+    "sound": "7678183352138026260"
+  },
+  {
+    "id": "photo_10",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_10.mp4",
+    "caption": "Not every day you'll feel like yourself. Don't let it define you.\n\nTomorrow will be better.\n\nSend this to someone having one of those days 🤍\n\n#mentalhealth #badday #selflove #healing #youarenotalone",
+    "sound": "7707490585296325895"
+  },
+  {
+    "id": "photo_15",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_15.mp4",
+    "caption": "\"In fighting the difficulties, the inmost strength of the heart is developed.\" (Vincent van Gogh)\n\nLife gets harder as you grow. So do you.\n\nSave this for a hard week 📌\n\n#quotes #vangogh #strength #resilience #mindset",
+    "sound": "7710464750416596242"
+  },
+  {
+    "id": "photo_09",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_09.mp4",
+    "caption": "\"Do not take life too seriously. You will never get out of it alive.\" (Elbert Hubbard)\n\nLaugh more. None of us are getting out of here anyway.\n\nTag someone who takes life too seriously 👇\n\n#quotes #life #perspective #enjoylife #mindset",
+    "sound": "7681115798986984725"
+  },
+  {
+    "id": "photo_06",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_06.mp4",
+    "caption": "At a certain age you just accept it: you either got it or you don't. No need to cope.\n\nBe honest about where you are, then go to work.\n\nAgree? 👇\n\n#realtalk #mindset #selfawareness #growth #truth",
+    "sound": "7677739054758251797"
+  },
+  {
+    "id": "photo_19",
+    "posted": null,
+    "kind": "photo",
+    "file": "edits/photo_19.mp4",
+    "caption": "All good things must come to an end. 🌙\n\nEnjoy them while they're here.\n\nWhat's something you miss? 👇\n\n#life #nostalgia #deepthoughts #moments #mood",
+    "sound": "7678172688409578773"
   }
 ]
