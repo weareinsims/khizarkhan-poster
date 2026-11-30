@@ -31,7 +31,11 @@ Edit any caption in `queue.json` before posting. The saved token is a system-use
 - Each run posts the next unposted video in `queue.json` and writes the link to `post_log.txt`. The Mac has to be on (a missed slot runs when it wakes).
 - `captions.py` holds the captions in posting order; edit there and re-run it. Photo slideshows are marked `skip` (post those by hand with music).
 
-## Status (2026-11-29)
-- First Reel posted 3:46 PM: https://www.instagram.com/reel/DgVuCIITh8W/ — 21 left in queue, Mac schedule ON (11/4/8, 3-hour gap rule).
-- 9 photo slideshows marked skip: repost by hand in the IG app with music.
-- **Posting runs on GitHub Actions** (weareinsims/khizarkhan-poster, secrets set 2026-11-29). Mac schedule removed. Run `git pull` before editing queue.json locally, then commit + push.
+## Status (end of 2026-11-29)
+- Posting runs on **GitHub Actions**: private repo weareinsims/khizarkhan-poster, secrets IG_USER_ID + IG_ACCESS_TOKEN. 11 AM / 4 PM / 8 PM Toronto (cron in UTC; shift an hour in March). The Mac schedule is removed.
+- Actions → Post to Instagram → Run workflow posts the next one straight away.
+- Posted so far: 3 Reels (looks, getting lean, same place as last year). 18 left, about Dec 5.
+- The 13 horizontal clips post as full-screen re-cuts from `edits/` (made by `edit.py`, hooks in `hooks.json`).
+- 9 photo slideshows are marked skip: post those by hand in the IG app with music.
+- Before changing queue.json here: `git pull`, edit, commit, `git push`.
+- Later: new video ideas/scripts (looks/attraction follow-ups, "talk to a stranger daily" series), add newer TikToks when the queue runs low.
