@@ -87,8 +87,8 @@ def post(path, caption):
 
 def main():
     args = sys.argv[1:]
-    go = "--go" in args
-    args = [a for a in args if a != "--go"]
+    go, force = "--go" in args, "--force" in args     # --force: post even if the last one was under 3 hours ago
+    args = [a for a in args if a not in ("--go", "--force")]
     if not args:
         sys.exit(__doc__)
     E.update(env())
@@ -109,7 +109,7 @@ def main():
         if not todo:
             return print("Nothing left to post.")
         last = max((q.get("posted_at") or 0 for q in queue), default=0)
-        if go and n == 1 and time.time() - last < MIN_GAP:   # a scheduled slot right after a manual post
+        if go and n == 1 and not force and time.time() - last < MIN_GAP:   # a scheduled slot right after a manual post
             return print(time.strftime("%Y-%m-%d %H:%M"), "skipped: last post was under 3 hours ago")
         for q in todo:
             print(f"{q['file']}  ({q.get('views') or '?'} views on TikTok)\n---\n{q['caption']}\n---")

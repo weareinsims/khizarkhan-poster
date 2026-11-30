@@ -21,7 +21,8 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python ig_post.py next --go | tee -a post_log.txt
+        # the Run workflow button posts straight away; scheduled runs keep the 3-hour gap
+        run: python ig_post.py next --go ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} | tee -a post_log.txt
       - name: Remember what was posted
         run: |
           git config user.name "poster-bot"
