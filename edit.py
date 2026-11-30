@@ -4,10 +4,11 @@
 
 What it does:
 - finds the camera strip between the black bars and fills the screen with it: a blurred copy behind,
-  a zoomed square of your face in front
+  the strip itself in front, full width (TikTok only gives out 540p/720p, so zooming further goes soft)
 - cuts the silence before the first word and after the last
 - big hook text at the top from frame 1, and new word-by-word captions from the audio
---x moves the face crop left/right (0 = left edge, 1 = right edge). --strip top,height overrides the camera area.
+--zoom crops in more (1 = whole strip; default: as far as the source allows, about 1.9x upscale at most). --x moves that crop left/right (0 = left edge, 1 = right edge).
+--strip top,height overrides the camera area.
 """
 import argparse, json, os, subprocess
 import numpy as np
@@ -16,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FF, PROBE = os.path.join(HERE, ".tools/bin/ffmpeg"), os.path.join(HERE, ".tools/bin/ffprobe")
 FONT_DIR = os.path.join(HERE, ".tools/fonts")
 W, H = 1080, 1920
-SQ_Y = 470                  # top of the face square; keeps clear of IG's caption area at the bottom
+SQ_Y = 470                  # top of the picture area (a 1080 square); keeps clear of IG's caption area at the bottom
 
 
 def probe(path):
@@ -86,6 +87,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("hook")
     ap.add_argument("--x", type=float, default=.5)
+    ap.add_argument("--zoom", type=float)
     ap.add_argument("--out")
     ap.add_argument("--strip", help="top,height of the camera picture when auto-detect gets fooled by big text")
     a = ap.parse_args()
@@ -97,12 +99,14 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     ass = out.rsplit(".", 1)[0] + ".ass"
     open(ass, "w").write(captions(ws, t0, a.hook.upper().replace("\n", "\\N")))
-    side = min(sh, w)
-    cx = int(np.clip(a.x * w - side / 2, 0, w - side))
-    graph = (f"[0:v]crop={w}:{sh}:0:{top},split[a][b];"
-             f"[a]scale=-2:{H},crop={W}:{H},gblur=sigma=40,eq=brightness=-0.25[bg];"
-             f"[b]crop={side}:{side}:{cx}:0,scale={W}:{W}:flags=lanczos,unsharp=5:5:0.6[fg];"
-             f"[bg][fg]overlay=0:{SQ_Y},subtitles='{ass}':fontsdir='{FONT_DIR}'[v]")
+    zoom = a.zoom or max(1, 1.9 * w / W)        # past ~1.9x, TikTok's 540p/720p copies turn to mush
+    cw, ch = int(w / zoom) // 2 * 2, int(sh / zoom) // 2 * 2
+    cx, cy = int(np.clip(a.x * w - cw / 2, 0, w - cw)), top + (sh - ch) // 2
+    fh = round(W * ch / cw / 2) * 2
+    graph = (f"[0:v]split[a][b];"
+             f"[a]crop={w}:{sh}:0:{top},scale=-2:{H},crop={W}:{H},gblur=sigma=40,eq=brightness=-0.25[bg];"
+             f"[b]crop={cw}:{ch}:{cx}:{cy},hqdn3d=1.5:1.5:3:3,scale={W}:{fh}:flags=lanczos,unsharp=5:5:0.5[fg];"
+             f"[bg][fg]overlay=0:{SQ_Y + (W - fh) // 2},subtitles='{ass}':fontsdir='{FONT_DIR}'[v]")
     subprocess.run([FF, "-v", "error", "-y", "-ss", str(t0), "-to", str(t1), "-i", a.src, "-filter_complex", graph,
                     "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
