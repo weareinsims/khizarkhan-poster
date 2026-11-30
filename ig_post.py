@@ -111,8 +111,9 @@ def main():
         todo = [q for q in mine if not q["posted"] and not q.get("skip")][:n]
         if not todo:
             return print(time.strftime("%Y-%m-%d %H:%M"), f"nothing left to post ({kind})")
-        last = max((q.get("posted_at") or 0 for q in mine), default=0)
-        if go and n == 1 and not force and time.time() - last < MIN_GAP:   # a scheduled slot right after a manual post
+        # posts made by hand (--force) are extras: they never push a scheduled slot back
+        last = max((q.get("posted_at") or 0 for q in mine if not q.get("manual")), default=0)
+        if go and n == 1 and not force and time.time() - last < MIN_GAP:   # a late scheduled run right after the one before
             return print(time.strftime("%Y-%m-%d %H:%M"), f"skipped: last {kind} post was under 3 hours ago")
         for q in todo:
             print(f"{q['file']}  ({q.get('views') or '?'} views on TikTok)\n---\n{q['caption']}\n---")
@@ -120,6 +121,7 @@ def main():
                 continue
             q["posted"] = post(os.path.join(HERE, q["file"]), q["caption"])
             q["posted_at"] = time.time()
+            q["manual"] = force or None
             json.dump(queue, open(QUEUE, "w"), indent=2, ensure_ascii=False)
         if not go:
             print("Dry run. Add --go to post.")
