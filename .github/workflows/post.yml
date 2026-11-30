@@ -1,10 +1,10 @@
 name: Post to Instagram
 on:
   schedule:
-    # 11 am, 4 pm, 8 pm Toronto (EST = UTC-5; move each up an hour when clocks change in March)
-    - cron: "0 16 * * *"
-    - cron: "0 21 * * *"
-    - cron: "0 1 * * *"
+    # 11:07 am, 4:07 pm, 8:07 pm Toronto, off the hour since GitHub delays or drops on-the-hour runs (EST = UTC-5; move each up an hour when clocks change in March)
+    - cron: "7 16 * * *"
+    - cron: "7 21 * * *"
+    - cron: "7 1 * * *"
   workflow_dispatch: {}      # "Run workflow" button to post one by hand
 concurrency: post
 permissions:

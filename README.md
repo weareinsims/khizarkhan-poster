@@ -32,7 +32,7 @@ Edit any caption in `queue.json` before posting. The saved token is a system-use
 - `captions.py` holds the captions in posting order; edit there and re-run it. Photo slideshows are marked `skip` (post those by hand with music).
 
 ## Status (end of 2026-11-29)
-- Posting runs on **GitHub Actions**: private repo weareinsims/khizarkhan-poster, secrets IG_USER_ID + IG_ACCESS_TOKEN. 11 AM / 4 PM / 8 PM Toronto (cron in UTC; shift an hour in March). The Mac schedule is removed.
+- Posting runs on **GitHub Actions**: private repo weareinsims/khizarkhan-poster, secrets IG_USER_ID + IG_ACCESS_TOKEN. 11:07 AM / 4:07 PM / 8:07 PM Toronto (cron in UTC; shift an hour in March). The Mac schedule is removed.
 - Actions → Post to Instagram → Run workflow posts the next one straight away.
 - Posted so far: 3 Reels (looks, getting lean, same place as last year). 18 left, about Dec 5.
 - The 13 horizontal clips post as full-screen re-cuts from `edits/` (made by `edit.py`, hooks in `hooks.json`).
