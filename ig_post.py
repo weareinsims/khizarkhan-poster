@@ -105,6 +105,8 @@ def main():
         return post(args[1], cap) if go else print("Dry run. Add --go to post.")
 
     if args[0] == "next":
+        if os.path.exists(os.path.join(HERE, "PAUSED")):    # delete the PAUSED file to start posting again
+            return print(time.strftime("%Y-%m-%d %H:%M"), "paused, nothing posted")
         n = int(args[1]) if len(args) > 1 else 1
         queue = json.load(open(QUEUE))
         mine = [q for q in queue if q.get("kind", "video") == kind]
