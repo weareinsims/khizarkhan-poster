@@ -32,6 +32,7 @@ Edit any caption in `queue.json` before posting. The saved token is a system-use
 - `captions.py` holds the captions in posting order; edit there and re-run it. Photo posts: photos in `photos/NN.jpg`; `slideshow.py` holds their order, sound and captions, and renders each into a 7-second Reel (slow push-in over one of the TikTok photo posts' sounds) in `edits/photo_NN.mp4`. They post on their own schedule (`ig_post.py next --kind photo`).
 
 ## Status (end of 2026-11-29)
+- **Mac backup** (since 2026-11-30, GitHub's schedule stopped firing): launchd agents `com.thekhizkhan.backup.HHMM` run `backup_post.sh` 10 minutes after each slot (11:17 video, 1:40 photo, 4:17 video, 6:17 photo, 8:17 video). They post only if GitHub didn't (3-hour rule), then push. Needs the Mac on or it catches up on wake. Log: `.tools/backup.log`.
 - Posting runs on **GitHub Actions**: private repo weareinsims/khizarkhan-poster, secrets IG_USER_ID + IG_ACCESS_TOKEN. 11:07 AM / 4:07 PM / 8:07 PM Toronto (cron in UTC; shift an hour in March). The Mac schedule is removed.
 - Actions → Post to Instagram → Run workflow posts the next one straight away.
 - Posted so far: 3 Reels (looks, getting lean, same place as last year). 18 left, about Dec 5.
