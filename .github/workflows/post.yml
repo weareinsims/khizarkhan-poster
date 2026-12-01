@@ -1,6 +1,7 @@
 name: Post to Instagram
 on:
   schedule:
+    # backup only: GitHub stopped firing these on 2026-11-30; cron-job.org presses Run workflow at the real times
     # 11:07 am, 4:07 pm, 8:07 pm Toronto, off the hour since GitHub delays or drops on-the-hour runs (EST = UTC-5; move each up an hour when clocks change in March)
     - cron: "7 16 * * *"
     - cron: "7 21 * * *"
@@ -8,18 +9,23 @@ on:
     # photo posts: 1:30 pm and 6:07 pm Toronto
     - cron: "30 18 * * *"
     - cron: "7 23 * * *"
-  workflow_dispatch:         # "Run workflow" button to post one by hand
+  workflow_dispatch:         # "Run workflow" button, and cron-job.org's timer
     inputs:
       kind:
         type: choice
         options: [video, photo]
         default: video
+      now:
+        description: "Post even if the last one was under 3 hours ago"
+        type: boolean
+        default: true      # the button posts straight away; cron-job.org sends false so a late backup run can't double up
 concurrency: post
 permissions:
   contents: write
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 20      # a stuck upload can't hold up the next slot
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,8 +36,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           KIND: ${{ inputs.kind || ((github.event.schedule == '30 18 * * *' || github.event.schedule == '7 23 * * *') && 'photo' || 'video') }}
-        # the Run workflow button posts straight away; scheduled runs keep the 3-hour gap
-        run: python ig_post.py next --kind $KIND --go ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} | tee -a post_log.txt
+        run: python ig_post.py next --kind $KIND --go ${{ inputs.now && '--force' || '' }} | tee -a post_log.txt
       - name: Remember what was posted
         run: |
           git config user.name "poster-bot"
